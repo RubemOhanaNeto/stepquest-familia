@@ -194,7 +194,12 @@ const SCHOOL_MISSIONS = {
       { prompt: "Como se lê 1/4?", options: ["um quarto", "um dobro", "primeiro quarto"], answer: 0, explanation: "A fração 1/4 lê-se um quarto." },
       { prompt: "Qual palavra indica quantidade?", options: ["décimo", "triplo", "duas"], answer: 2, explanation: "Duas indica uma quantidade determinada." },
       { prompt: "O que significa o dobro?", options: ["duas vezes a quantidade", "uma parte da quantidade", "a ordem número dois"], answer: 0, explanation: "Dobro significa duas vezes a quantidade." },
-      { prompt: "Qual opção apresenta um numeral fracionário?", options: ["oitavo", "oitenta", "oitavo lugar"], answer: 0, explanation: "Oitavo pode indicar uma parte igual de um todo." }
+      { prompt: "Qual opção apresenta um numeral fracionário?", options: ["oitavo", "oitenta", "oitavo lugar"], answer: 0, explanation: "Oitavo pode indicar uma parte igual de um todo." },
+      { prompt: "Como se lê 1/2?", options: ["um meio", "um triplo", "primeiro"], answer: 0, explanation: "A fração 1/2 lê-se um meio ou metade." },
+      { prompt: "Qual palavra indica o número três em uma contagem?", options: ["três", "terceiro", "triplo"], answer: 0, explanation: "Três indica uma quantidade e é cardinal." },
+      { prompt: "Qual palavra indica três vezes uma quantidade?", options: ["triplo", "terceiro", "três"], answer: 0, explanation: "Triplo indica uma multiplicação por três." },
+      { prompt: "Na expressão 'décimo lugar', décimo indica...", options: ["quantidade", "ordem", "parte de um todo"], answer: 1, explanation: "Décimo indica a posição em uma sequência." },
+      { prompt: "Qual é um exemplo de numeral cardinal?", options: ["vinte", "segundo", "metade"], answer: 0, explanation: "Vinte indica uma quantidade determinada." }
     ]
   },
   historyMission: {
@@ -213,7 +218,12 @@ const SCHOOL_MISSIONS = {
       { prompt: "O salário tem origem em uma palavra ligada a qual produto?", options: ["sal", "cacau", "trigo"], answer: 0, explanation: "Salário vem de salarium, relacionado ao pagamento de sal." },
       { prompt: "O cacau é a matéria-prima de qual alimento?", options: ["chocolate", "pão", "queijo"], answer: 0, explanation: "O chocolate é produzido a partir do cacau." },
       { prompt: "O comércio permite que produtos...", options: ["circulem entre regiões", "desapareçam", "fiquem sempre no mesmo lugar"], answer: 0, explanation: "As rotas comerciais fazem os produtos circularem entre povos." },
-      { prompt: "Antes do dinheiro, uma família podia trocar alimentos por...", options: ["animais", "nuvens", "somente palavras"], answer: 0, explanation: "No escambo, alimentos podiam ser trocados por animais ou outros produtos." }
+      { prompt: "Antes do dinheiro, uma família podia trocar alimentos por...", options: ["animais", "nuvens", "somente palavras"], answer: 0, explanation: "No escambo, alimentos podiam ser trocados por animais ou outros produtos." },
+      { prompt: "Qual característica uma moeda deveria ter?", options: ["ser fácil de transportar", "ser impossível de dividir", "ser feita de alimento"], answer: 0, explanation: "As moedas deveriam ser práticas e fáceis de transportar." },
+      { prompt: "O que ajudou o comércio a alcançar lugares mais distantes?", options: ["novos transportes", "menos comunicação", "apenas escambo local"], answer: 0, explanation: "Novas formas de transporte ajudaram as trocas entre lugares distantes." },
+      { prompt: "Qual cidade italiana era importante no comércio do Mediterrâneo?", options: ["Veneza", "Belém", "Calicute"], answer: 0, explanation: "Veneza era uma cidade importante nas rotas do Mediterrâneo." },
+      { prompt: "Vasco da Gama chegou a qual região da Índia?", options: ["Calicute", "Altamira", "Pará"], answer: 0, explanation: "Vasco da Gama alcançou Calicute, na Índia." },
+      { prompt: "Por que as trocas evitavam desperdícios?", options: ["porque produtos excedentes eram trocados", "porque ninguém produzia nada", "porque não havia alimentos"], answer: 0, explanation: "O excesso de produtos podia ser trocado por outros necessários." }
     ]
   },
   geographyMission: {
@@ -232,7 +242,12 @@ const SCHOOL_MISSIONS = {
       { prompt: "A cidade é a parte mais... do município?", options: ["urbanizada", "distante", "vazia"], answer: 0, explanation: "A cidade é a zona mais urbanizada do município." },
       { prompt: "O Pará fica em qual região do Brasil?", options: ["Norte", "Sul", "Centro-Oeste"], answer: 0, explanation: "O Pará está situado na Região Norte." },
       { prompt: "Qual é a menor unidade administrativa?", options: ["município", "país", "continente"], answer: 0, explanation: "O município é a menor unidade administrativa do país." },
-      { prompt: "O Brasil é dividido em 26 estados e um...", options: ["DF", "rio", "município"], answer: 0, explanation: "O Brasil tem 26 estados e o Distrito Federal." }
+      { prompt: "O Brasil é dividido em 26 estados e um...", options: ["DF", "rio", "município"], answer: 0, explanation: "O Brasil tem 26 estados e o Distrito Federal." },
+      { prompt: "Qual cidade é citada como exemplo de município do Pará?", options: ["Marituba", "Brasília", "Salvador"], answer: 0, explanation: "Marituba é um dos municípios citados no material." },
+      { prompt: "Qual parte do município também é chamada de campo?", options: ["zona rural", "zona urbana", "capital"], answer: 0, explanation: "A zona rural é a área do campo." },
+      { prompt: "Qual parte do município concentra mais construções e comércio?", options: ["zona urbana", "zona rural", "floresta"], answer: 0, explanation: "A zona urbana é a área mais urbanizada." },
+      { prompt: "Belém é capital de qual estado?", options: ["Pará", "Amazonas", "Bahia"], answer: 0, explanation: "Belém é a capital do estado do Pará." },
+      { prompt: "O Brasil faz parte de qual continente?", options: ["América do Sul", "Europa", "Ásia"], answer: 0, explanation: "O Brasil está localizado na América do Sul." }
     ]
   }
 };
