@@ -176,3 +176,69 @@ const STEPQUEST_CONTENT = {
   xpPerLevel: 50,
   familyGoal: 3
 };
+
+const SCHOOL_MISSIONS = {
+  portugueseMission: {
+    title: "Aventura dos Numerais",
+    subject: "Português",
+    description: "Pratique numerais cardinais, ordinais, fracionários e multiplicativos.",
+    icon: "🔤",
+    xp: 30,
+    questions: [
+      { prompt: "Na frase 'sete pessoas', o numeral sete indica...", options: ["uma ordem", "uma quantidade", "uma multiplicação"], answer: 1, explanation: "Sete indica uma quantidade determinada, por isso é cardinal." },
+      { prompt: "Qual numeral indica ordem?", options: ["cinco", "metade", "primeiro"], answer: 2, explanation: "Primeiro indica a posição em uma sequência." },
+      { prompt: "Qual palavra é um numeral multiplicativo?", options: ["dobro", "quarto", "terceiro"], answer: 0, explanation: "Dobro indica uma multiplicação por dois." },
+      { prompt: "Qual numeral representa uma parte de um todo?", options: ["meio", "segundo", "dez"], answer: 0, explanation: "Meio representa uma fração ou parte de um todo." },
+      { prompt: "Na frase 'quatro avós', quatro é um numeral...", options: ["cardinal", "ordinal", "fracionário"], answer: 0, explanation: "Quatro indica quantidade e é cardinal." },
+      { prompt: "Na frase 'a primeira pessoa', primeira é...", options: ["cardinal", "ordinal", "multiplicativo"], answer: 1, explanation: "Primeira indica ordem e é ordinal." },
+      { prompt: "Como se lê 1/4?", options: ["um quarto", "um dobro", "primeiro quarto"], answer: 0, explanation: "A fração 1/4 lê-se um quarto." },
+      { prompt: "Qual palavra indica quantidade?", options: ["décimo", "triplo", "duas"], answer: 2, explanation: "Duas indica uma quantidade determinada." },
+      { prompt: "O que significa o dobro?", options: ["duas vezes a quantidade", "uma parte da quantidade", "a ordem número dois"], answer: 0, explanation: "Dobro significa duas vezes a quantidade." },
+      { prompt: "Qual opção apresenta um numeral fracionário?", options: ["oitavo", "oitenta", "oitavo lugar"], answer: 0, explanation: "Oitavo pode indicar uma parte igual de um todo." }
+    ]
+  },
+  historyMission: {
+    title: "A Rota do Escambo",
+    subject: "História",
+    description: "Aprenda sobre escambo, moedas, salário e as antigas rotas comerciais.",
+    icon: "🧭",
+    xp: 30,
+    questions: [
+      { prompt: "O que era o escambo?", options: ["troca de mercadorias sem dinheiro", "uma moeda antiga", "uma rota de avião"], answer: 0, explanation: "Escambo era a troca direta de produtos sem usar dinheiro." },
+      { prompt: "Por que as primeiras moedas surgiram?", options: ["para facilitar as trocas", "para decorar casas", "para plantar alimentos"], answer: 0, explanation: "As moedas facilitaram o comércio entre os povos." },
+      { prompt: "Qual produto era uma especiaria?", options: ["canela", "cadeira", "sapato"], answer: 0, explanation: "Canela é uma especiaria usada em alimentos e outros produtos." },
+      { prompt: "Por onde passava o antigo comércio entre Europa e Ásia?", options: ["Mar Mediterrâneo", "Rio Amazonas", "Oceano Ártico"], answer: 0, explanation: "O Mar Mediterrâneo era uma rota importante desse comércio." },
+      { prompt: "Quem alcançou o Cabo da Boa Esperança?", options: ["Bartolomeu Dias", "Charlie Bucket", "Willy Wonka"], answer: 0, explanation: "Bartolomeu Dias alcançou o cabo entre 1487 e 1488." },
+      { prompt: "O que os comerciantes buscavam nas Índias?", options: ["especiarias", "dinossauros", "computadores"], answer: 0, explanation: "As especiarias eram produtos muito valorizados." },
+      { prompt: "O salário tem origem em uma palavra ligada a qual produto?", options: ["sal", "cacau", "trigo"], answer: 0, explanation: "Salário vem de salarium, relacionado ao pagamento de sal." },
+      { prompt: "O cacau é a matéria-prima de qual alimento?", options: ["chocolate", "pão", "queijo"], answer: 0, explanation: "O chocolate é produzido a partir do cacau." },
+      { prompt: "O comércio permite que produtos...", options: ["circulem entre regiões", "desapareçam", "fiquem sempre no mesmo lugar"], answer: 0, explanation: "As rotas comerciais fazem os produtos circularem entre povos." },
+      { prompt: "Antes do dinheiro, uma família podia trocar alimentos por...", options: ["animais", "nuvens", "somente palavras"], answer: 0, explanation: "No escambo, alimentos podiam ser trocados por animais ou outros produtos." }
+    ]
+  },
+  geographyMission: {
+    title: "Explorando o Pará",
+    subject: "Geografia",
+    description: "Conheça país, estado, município, cidade e características do Pará.",
+    icon: "🗺️",
+    xp: 30,
+    questions: [
+      { prompt: "Em qual país moramos?", options: ["Brasil", "Pará", "Belém"], answer: 0, explanation: "O Brasil é o nosso país." },
+      { prompt: "Em qual estado o material diz que moramos?", options: ["Bahia", "Pará", "São Paulo"], answer: 1, explanation: "O Pará é o estado estudado no material." },
+      { prompt: "Qual é a capital do Pará?", options: ["Belém", "Altamira", "Marituba"], answer: 0, explanation: "Belém é a capital do estado do Pará." },
+      { prompt: "Quem governa o município?", options: ["prefeito", "presidente", "governador"], answer: 0, explanation: "O prefeito administra o município." },
+      { prompt: "Quem governa o estado?", options: ["prefeito", "governador", "vereador"], answer: 1, explanation: "O governador administra o estado." },
+      { prompt: "O município é formado pela zona urbana e pela zona...", options: ["rural", "marítima", "espacial"], answer: 0, explanation: "A zona rural também é chamada de campo." },
+      { prompt: "A cidade é a parte mais... do município?", options: ["urbanizada", "distante", "vazia"], answer: 0, explanation: "A cidade é a zona mais urbanizada do município." },
+      { prompt: "O Pará fica em qual região do Brasil?", options: ["Norte", "Sul", "Centro-Oeste"], answer: 0, explanation: "O Pará está situado na Região Norte." },
+      { prompt: "Qual é a menor unidade administrativa?", options: ["município", "país", "continente"], answer: 0, explanation: "O município é a menor unidade administrativa do país." },
+      { prompt: "O Brasil é dividido em 26 estados e um...", options: ["DF", "rio", "município"], answer: 0, explanation: "O Brasil tem 26 estados e o Distrito Federal." }
+    ]
+  }
+};
+
+Object.values(STEPQUEST_CONTENT.children).forEach(child => {
+  Object.entries(SCHOOL_MISSIONS).forEach(([missionKey, mission]) => {
+    child[missionKey] = mission;
+  });
+});

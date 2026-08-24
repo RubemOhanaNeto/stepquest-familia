@@ -5,6 +5,7 @@
   const app = document.getElementById("app");
   const switchButton = document.getElementById("switchProfileButton");
   const brandButton = document.getElementById("brandButton");
+  const extraMissionKeys = ["portugueseMission", "historyMission", "geographyMission"];
   let activeChildId = null;
   let session = null;
   const lastQuestionSets = {};
@@ -18,7 +19,10 @@
       lastPlayed: null,
       cipCompleted: false,
       cipBestScore: 0,
-      cipAttempts: 0
+      cipAttempts: 0,
+      portugueseMission: { completed: false, bestScore: 0, attempts: 0 },
+      historyMission: { completed: false, bestScore: 0, attempts: 0 },
+      geographyMission: { completed: false, bestScore: 0, attempts: 0 }
     }]));
   }
 
@@ -107,6 +111,12 @@
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+  }
+
+  function missionRecord(data, missionKey) {
+    if (missionKey === "mission") return { completed: data.completed, bestScore: data.bestScore, attempts: data.attempts };
+    if (missionKey === "englishMission") return { completed: data.cipCompleted, bestScore: data.cipBestScore, attempts: data.cipAttempts };
+    return data[missionKey];
   }
 
   function setView(html, showSwitch = false) {
@@ -206,9 +216,15 @@
         </article>
       </section>
       ${data.cipCompleted ? `<div class="personal-best"><span>🇬🇧</span><div><strong>Reforço do CIP concluído</strong><p>Melhor resultado pessoal: ${data.cipBestScore} de 10.</p></div></div>` : ""}
+      ${extraMissionKeys.map(missionKey => {
+        const schoolMission = child[missionKey];
+        const schoolData = missionRecord(data, missionKey);
+        return `<section class="mission-section"><div class="section-heading"><div><span class="eyebrow">ATIVIDADE DA ESCOLA</span><h2>${escapeHtml(schoolMission.title)}</h2></div><span class="subject-chip">${escapeHtml(schoolMission.subject)}</span></div><article class="mission-card" style="--accent:${child.color};--accent-soft:${child.colorSoft}"><div class="mission-icon" aria-hidden="true">${schoolMission.icon}</div><div class="mission-copy"><p>${escapeHtml(schoolMission.description)}</p><div class="mission-meta"><span>10 desafios</span><span>+${schoolMission.xp} XP</span></div></div><button class="primary-button extra-mission-button" data-mission-key="${missionKey}" type="button">${schoolData.completed ? "Refazer atividade" : "Começar atividade"} <span>→</span></button></article>${schoolData.completed ? `<div class="personal-best"><span>📚</span><div><strong>Atividade concluída</strong><p>Melhor resultado: ${schoolData.bestScore} de 10.</p></div></div>` : ""}</section>`;
+      }).join("")}
     `, true);
     document.getElementById("startMission").addEventListener("click", () => startMission("mission"));
     document.getElementById("startEnglishMission").addEventListener("click", () => startMission("englishMission"));
+    document.querySelectorAll("[data-mission-key]").forEach(button => button.addEventListener("click", () => startMission(button.dataset.missionKey)));
   }
 
   function startMission(missionKey = "mission") {
@@ -284,17 +300,23 @@
     const mission = child[session.missionKey];
     const data = progress[activeChildId];
     const isCip = session.missionKey === "englishMission";
-    const firstCompletion = isCip ? !data.cipCompleted : !data.completed;
+    const isMain = session.missionKey === "mission";
+    const record = missionRecord(data, session.missionKey);
+    const firstCompletion = !record.completed;
     const passingScore = 8;
     const passed = session.score >= passingScore;
     if (isCip) {
       data.cipAttempts++;
       data.cipBestScore = Math.max(data.cipBestScore, session.score);
       if (passed) data.cipCompleted = true;
-    } else {
+    } else if (isMain) {
       data.attempts++;
       data.bestScore = Math.max(data.bestScore, session.score);
       if (passed) data.completed = true;
+    } else {
+      record.attempts++;
+      record.bestScore = Math.max(record.bestScore, session.score);
+      if (passed) record.completed = true;
     }
     data.lastPlayed = new Date().toISOString();
     if (firstCompletion && passed) {
